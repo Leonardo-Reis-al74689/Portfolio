@@ -4,6 +4,7 @@ interface Project {
   tech: string[];
   github: string;
   live?: string;
+  image?: string;
 }
 
 const projects: Project[] = [
@@ -14,6 +15,7 @@ const projects: Project[] = [
     tech: ['Python', 'Flask', 'Angular 17', 'TypeScript', 'PostgreSQL', 'Docker'],
     github: 'https://github.com/Leonardo-Reis-al74689/FullStack-Task-Manager',
     live: 'https://taskmanager-frontend-pi.vercel.app/',
+    image: '/projects/task-manager.png',
   },
   {
     name: 'Article Code Generator',
@@ -22,6 +24,7 @@ const projects: Project[] = [
     tech: ['Next.js', 'React', 'TypeScript', 'CSS'],
     github: 'https://github.com/Leonardo-Reis-al74689/LandingPageCreateArticles',
     live: 'https://landing-page-create-articles.vercel.app/',
+    image: '/projects/article-code.png',
   },
   {
     name: 'Sprint Manager — Odoo 17',
@@ -54,7 +57,7 @@ export default function Projects() {
               background: 'var(--surface)',
               border: '1px solid var(--border)',
               borderRadius: '12px',
-              padding: '1.8rem',
+              overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
               transition: 'border-color 0.2s, transform 0.2s',
@@ -68,18 +71,80 @@ export default function Projects() {
               (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
             }}
           >
-            {/* Folder icon */}
-            <div style={{ marginBottom: '1.2rem' }}>
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
-                  stroke="#4F8EF7"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+            {/* Screenshot thumbnail */}
+            {p.image ? (
+              <a
+                href={p.live ?? p.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'block', position: 'relative', overflow: 'hidden', flexShrink: 0 }}
+                title={p.live ? 'Open live demo' : 'Open GitHub repo'}
+              >
+                <img
+                  src={p.image}
+                  alt={`${p.name} screenshot`}
+                  style={{
+                    width: '100%',
+                    height: '190px',
+                    objectFit: 'cover',
+                    objectPosition: 'top',
+                    display: 'block',
+                    transition: 'transform 0.35s ease',
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.04)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; }}
                 />
-              </svg>
-            </div>
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'rgba(11,15,26,0.5)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: 0,
+                    transition: 'opacity 0.25s',
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = '1'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = '0'; }}
+                >
+                  <span style={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontWeight: 600,
+                    fontSize: '0.85rem',
+                    color: '#fff',
+                    background: 'rgba(79,142,247,0.9)',
+                    padding: '6px 18px',
+                    borderRadius: '20px',
+                    pointerEvents: 'none',
+                  }}>
+                    {p.live ? 'Open Live Demo' : 'View on GitHub'}
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  height: '120px',
+                  background: 'rgba(79,142,247,0.06)',
+                  borderBottom: '1px solid var(--border)',
+                  flexShrink: 0,
+                }}
+              >
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="#4F8EF7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            )}
+
+            {/* Card body */}
+            <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
 
             <h3
               style={{
@@ -87,7 +152,7 @@ export default function Projects() {
                 fontWeight: 700,
                 fontSize: '1.05rem',
                 color: 'var(--text)',
-                marginBottom: '0.7rem',
+                marginBottom: '0.6rem',
               }}
             >
               {p.name}
@@ -99,7 +164,7 @@ export default function Projects() {
                 fontSize: '0.88rem',
                 lineHeight: 1.7,
                 flexGrow: 1,
-                marginBottom: '1.4rem',
+                marginBottom: '1.2rem',
               }}
             >
               {p.description}
@@ -133,7 +198,7 @@ export default function Projects() {
             </div>
 
             {/* Links */}
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginTop: 'auto' }}>
               <a
                 href={p.github}
                 target="_blank"
@@ -182,6 +247,7 @@ export default function Projects() {
                   </svg>
                 </a>
               )}
+            </div>
             </div>
           </div>
         ))}
