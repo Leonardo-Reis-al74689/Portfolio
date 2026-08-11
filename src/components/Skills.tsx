@@ -2,22 +2,22 @@ const skillGroups = [
   {
     label: 'Languages',
     color: '#4F8EF7',
-    skills: ['JavaScript', 'TypeScript', 'Python', 'C++', 'C#'],
+    skills: ['JavaScript', 'TypeScript', 'Python'],
   },
   {
     label: 'Front-End',
     color: '#FF6B6B',
-    skills: ['React', 'Next.js', 'Vue.js', 'Angular', 'HTML5', 'CSS3'],
+    skills: ['React', 'Next.js', 'Vue.js', 'Angular', 'HTML5', 'CSS3', 'Tailwind CSS'],
   },
   {
     label: 'Back-End',
     color: '#63D9A4',
-    skills: ['Node.js', 'Express.js', 'Flask', '.NET'],
+    skills: ['Node.js', 'Express.js', 'Flask'],
   },
   {
     label: 'Database & Cloud',
     color: '#F6C90E',
-    skills: ['PostgreSQL', 'SQL', 'AWS'],
+    skills: ['PostgreSQL', 'SQL', 'MongoDB', 'Vercel'],
   },
   {
     label: 'Tools & DevOps',
@@ -27,7 +27,7 @@ const skillGroups = [
   {
     label: 'Other',
     color: '#8892A4',
-    skills: ['FlutterFlow', 'WPF', 'Odoo 17', 'Pydantic', 'JWT', 'REST APIs'],
+    skills: ['FlutterFlow', 'Odoo 17', 'REST APIs'],
   },
 ];
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const roles = ['Full-Stack Developer', 'React & Node.js Engineer', 'Python & Flask Developer'];
+const roles = ['Full-Stack Developer', 'React & Node.js Developer', 'Python & Flask Developer'];
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
