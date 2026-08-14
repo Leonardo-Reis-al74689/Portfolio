@@ -24,7 +24,7 @@ export default function Contact() {
               fontSize: '1.05rem',
             }}
           >
-            I'm currently open to junior full-stack and back-end opportunities. Whether you have a
+            I'm currently open to junior full-stack, frontend and backend opportunities. Whether you have a
             role, want to collaborate, or just want to say hi — my inbox is always open.
           </p>
           <a

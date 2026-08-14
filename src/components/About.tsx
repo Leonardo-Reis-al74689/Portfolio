@@ -17,7 +17,7 @@ export default function About() {
         {/* Bio */}
         <div>
           <p style={{ color: 'var(--muted)', lineHeight: 1.9, marginBottom: '1.2rem' }}>
-            I'm a Computer Science Engineer currently pursuing my{' '}
+            I'm a Computer Science Engineer and I got my {' '}
             <span style={{ color: 'var(--text)' }}>Master's degree at UTAD</span> (Universidade de
             Trás-os-Montes e Alto Douro), Portugal. I focus on full-stack web development, primarily
             with the <span style={{ color: 'var(--primary)' }}>JavaScript/TypeScript</span> ecosystem
