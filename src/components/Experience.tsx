@@ -8,9 +8,20 @@ interface Job {
 
 const jobs: Job[] = [
   {
+    role: 'Teacher',
+    company: 'SHARKCODERS — Marco de Canaveses',
+    period: '2026 · Present · Part-time',
+    tech: 'Artificial Intelligence · Programming · Robotics · Game Development',
+    bullets: [
+      'Teach children and teenagers how to create with artificial intelligence, programming, robotics, games, and applications.',
+      'Guide practical projects that build logical reasoning, creativity, focus, and confidence with technology.',
+      'Support learners across age groups and levels through SharkCoders\' hands-on teaching methodology.',
+    ],
+  },
+  {
     role: 'Junior Full-Stack Developer',
     company: 'Cannabud.ai',
-    period: '2025 · 1 Week Work Experience',
+    period: '2025 · 1 Week Work Experience · Full-time',
     tech: 'Python (Flask) · React · PostgreSQL',
     bullets: [
       'Developed full-stack features for a cannabis cultivation management platform.',
@@ -22,7 +33,7 @@ const jobs: Job[] = [
   {
     role: 'Junior Full-Stack Developer',
     company: '4AllSoftware — Partnership with Carryt, Colombia',
-    period: '2024 · 4 months',
+    period: '2024 · 4 months · Full-time',
     tech: 'TypeScript · JavaScript · React · Node.js (Express)',
     bullets: [
       'Contributed to four concurrent projects for Carryt, the largest last-mile delivery platform in Colombia.',
