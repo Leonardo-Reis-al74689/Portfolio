@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Portfolio do Leo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Um boneco 3D do Leo começa em Amarante e cai de andar em andar: cada projeto é um cenário.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev
+    npm run build    # gera dist/, com caminhos relativos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Ficheiro | O que tem |
+|---|---|
+| `src/conteudo.ts` | Textos, links, percurso e ferramentas |
+| `src/estado.ts` | Áreas do 4ALL Care, estados do sprint e notas: ligam os botões ao cenário |
+| `src/cena/Leo.tsx` | O boneco: cara, cabelo fio a fio, roupa e esqueleto |
+| `src/cena/poses.ts` | O que ele faz em cada andar |
+| `src/cena/Amarante.tsx` | O miradouro, de dia e de noite |
+| `src/cena/Andares.tsx` | Ginásio, portas, pista, parede de notas e fábrica |
+| `src/cena/Palco.tsx` | Câmara, luz de cada andar e descida |
+| `src/cena/relevo.json` | Relevo do rosto, medido na foto |
 
-## React Compiler
+Cores da roupa, pele e cabelo: primeiras linhas de `Leo.tsx`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+A cena é carregada à parte, só desenha os andares à vista e baixa a resolução se o dispositivo não acompanhar.
+Com `prefers-reduced-motion`, não há quedas nem animações contínuas.
